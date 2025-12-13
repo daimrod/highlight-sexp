@@ -59,9 +59,7 @@
 (define-minor-mode highlight-sexp-mode
   "Minor mode to highlight the current zone according to its
     context, i.e. sexp, comment, string."
-  nil
-  " hl-sexp"
-  nil
+  :lighter " hl-sexp"
   (if highlight-sexp-mode
       (progn
         (hl-sexp-create-overlay)
@@ -70,8 +68,7 @@
     (hl-sexp-delete-overlay)
     (kill-local-variable 'hl-sexp-overlay)
     (remove-hook 'post-command-hook 'hl-sexp-highlight t)
-    (remove-hook 'clone-indirect-buffer-hook 'hl-sexp-handle-clone-indirect-buffer t))
-  )
+    (remove-hook 'clone-indirect-buffer-hook 'hl-sexp-handle-clone-indirect-buffer t)))
 
 ;;;###autoload
 (define-globalized-minor-mode global-highlight-sexp-mode
